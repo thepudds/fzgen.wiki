@@ -20,7 +20,7 @@ And of course, this will hopefully be further shaped by feedback and usage.
 
 ## Planned
   * fuzzer.Compare.
-    * compare two different implementations, with the engine flagging any differences in results.
+    * Compare two different implementations, with the engine flagging any differences in results.
   * Some additional knobs around things like string or []byte length, possibly setting private elems of structs, possibly finer grain control around parallelism, whether or not to skip args with nil, ...
       * The goal is to not have too many knobs overall.
   * fzrun
@@ -31,20 +31,19 @@ And of course, this will hopefully be further shaped by feedback and usage.
   * Revamp CLI.
   
 ## Aspirational
-  * Some flavor of fz.Add to programatically add to corpus.
+  * Some flavor of fz.Add to programmatically add to corpus.
   * fzcollect.
      * dynamically gather call sequences and arguments from a 'go test' invocation to seed or update a corpus.
   * VCS aware fuzzer.Compare.
-     * Perhaps separate utility such as fzcmp to juggle git for you and setup a fuzzer.Compare to compare two different versions of the same code (e.g., v0.3.4 vs. commit 8f924b9ef).
+     * Perhaps separate utility such as fzcmp to juggle modules and git for you and setup a fuzzer.Compare to compare two different versions of the same code, including same major version (e.g., v1.2.3 vs. v1.2.4 or commit 8f924b9ef).
      * 100% solution might be challenging, but 80% solution might be more feasible.
-  * Chain a full package, including type-based wiring beteween methods and regular functions.
+  * Chain a full package, including type-based wiring between methods and regular functions.
   * Chain multiple packages.
   * Walk back N packages to construct complex objects (vs. currently, we only walk back within one package to construct a complex object).
   * Inject an additional constructor if a method takes an object of the same type (vs. currently, we just do one constructor on demand).
-  * Additional primatives to target concurrency testing.
+  * Additional primitives' to target concurrency testing.
   * Declarative option for engine to balance pairs of functions under test.
      * e.g., Lock/Unlock perfectly balanced by end of parallel section of execution.
-     * e.g., blocking Enqueu/Deque allowed to get at most N out of balance.
+     * e.g., blocking Enqueue/Dequeue allowed to get at most N out of balance.
   * Some stronger or more direct flavor of a shadow model (or perhaps fuzzer.Validate and the general ability to write Go code inside or outside of the closures is sufficient?).
   * Possibly externalize plan as JSON or similar.
-
